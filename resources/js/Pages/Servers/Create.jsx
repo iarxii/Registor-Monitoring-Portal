@@ -12,19 +12,25 @@ export default function Create() {
         cpu_class: '',
         memory_category: '',
         storage_category: '',
-        is_active: true
+        is_active: true,
     });
     const [errors, setErrors] = useState({});
+    const [submitting, setSubmitting] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setSubmitting(true);
+        setErrors({});
+
         try {
             await axios.post('/api/servers', formData);
             router.visit(route('servers.index'));
         } catch (error) {
-            if (error.response && error.response.data && error.response.data.errors) {
+            if (error.response?.data?.errors) {
                 setErrors(error.response.data.errors);
             }
+        } finally {
+            setSubmitting(false);
         }
     };
 
@@ -34,58 +40,141 @@ export default function Create() {
     };
 
     return (
-        <AuthenticatedLayout header={<h2 className="font-semibold text-xl text-gray-800 leading-tight">Create Server</h2>}>
+        <AuthenticatedLayout header={<h2 className="text-xl font-bold text-slate-900">Create Server</h2>}>
             <Head title="Create Server" />
-            <div className="py-12">
-                <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                    <div className="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
-                        <form onSubmit={handleSubmit} className="space-y-4 max-w-2xl">
+
+            <div className="space-y-6">
+                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="mb-6">
+                        <p className="text-sm font-semibold text-slate-500">New server details</p>
+                        <p className="mt-1 text-sm text-slate-400">Add a server to your monitoring fleet with environment, location and capacity metadata.</p>
+                    </div>
+
+                    <form onSubmit={handleSubmit} className="space-y-6">
+                        <div className="grid gap-6 lg:grid-cols-2">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Name</label>
-                                <input type="text" name="name" value={formData.name} onChange={handleChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required />
-                                {errors.name && <span className="text-red-500 text-sm">{errors.name[0]}</span>}
+                                <label className="block text-sm font-medium text-slate-700">Name</label>
+                                <input
+                                    type="text"
+                                    name="name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    className="mt-2 block w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm focus:border-blue-500 focus:bg-white focus:outline-none"
+                                    required
+                                />
+                                {errors.name && <p className="mt-2 text-sm text-rose-600">{errors.name[0]}</p>}
                             </div>
+
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">IP Address</label>
-                                <input type="text" name="ip_address" value={formData.ip_address} onChange={handleChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" required />
-                                {errors.ip_address && <span className="text-red-500 text-sm">{errors.ip_address[0]}</span>}
+                                <label className="block text-sm font-medium text-slate-700">IP Address</label>
+                                <input
+                                    type="text"
+                                    name="ip_address"
+                                    value={formData.ip_address}
+                                    onChange={handleChange}
+                                    className="mt-2 block w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm focus:border-blue-500 focus:bg-white focus:outline-none"
+                                    required
+                                />
+                                {errors.ip_address && <p className="mt-2 text-sm text-rose-600">{errors.ip_address[0]}</p>}
                             </div>
+                        </div>
+
+                        <div className="grid gap-6 lg:grid-cols-2">
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Environment</label>
-                                <select name="environment" value={formData.environment} onChange={handleChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                                <label className="block text-sm font-medium text-slate-700">Environment</label>
+                                <select
+                                    name="environment"
+                                    value={formData.environment}
+                                    onChange={handleChange}
+                                    className="mt-2 block w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm focus:border-blue-500 focus:bg-white focus:outline-none"
+                                >
                                     <option value="production">Production</option>
                                     <option value="sandbox">Sandbox</option>
                                     <option value="uat">UAT</option>
                                 </select>
                             </div>
+
                             <div>
-                                <label className="block text-sm font-medium text-gray-700">Location</label>
-                                <input type="text" name="location" value={formData.location} onChange={handleChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm" />
+                                <label className="block text-sm font-medium text-slate-700">Location</label>
+                                <input
+                                    type="text"
+                                    name="location"
+                                    value={formData.location}
+                                    onChange={handleChange}
+                                    className="mt-2 block w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm focus:border-blue-500 focus:bg-white focus:outline-none"
+                                />
                             </div>
-                            <div className="grid grid-cols-3 gap-4">
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700">CPU Class</label>
-                                    <input type="text" name="cpu_class" value={formData.cpu_class} onChange={handleChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm" />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700">Memory Config</label>
-                                    <input type="text" name="memory_category" value={formData.memory_category} onChange={handleChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm" />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-gray-700">Storage Config</label>
-                                    <input type="text" name="storage_category" value={formData.storage_category} onChange={handleChange} className="mt-1 block w-full rounded-md border-gray-300 shadow-sm" />
-                                </div>
+                        </div>
+
+                        <div className="grid gap-6 lg:grid-cols-3">
+                            <div>
+                                <label className="block text-sm font-medium text-slate-700">CPU / Class</label>
+                                <input
+                                    type="text"
+                                    name="cpu_class"
+                                    value={formData.cpu_class}
+                                    onChange={handleChange}
+                                    className="mt-2 block w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm focus:border-blue-500 focus:bg-white focus:outline-none"
+                                />
                             </div>
-                            <div className="flex items-center">
-                                <input type="checkbox" name="is_active" checked={formData.is_active} onChange={handleChange} className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" />
-                                <label className="ml-2 block text-sm text-gray-900">Is Active</label>
+                            <div>
+                                <label className="block text-sm font-medium text-slate-700">Memory</label>
+                                <input
+                                    type="text"
+                                    name="memory_category"
+                                    value={formData.memory_category}
+                                    onChange={handleChange}
+                                    className="mt-2 block w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm focus:border-blue-500 focus:bg-white focus:outline-none"
+                                />
                             </div>
-                            <div className="pt-4 flex space-x-2">
-                                <button type="submit" className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Save Server</button>
-                                <Link href={route('servers.index')} className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded">Cancel</Link>
+                            <div>
+                                <label className="block text-sm font-medium text-slate-700">Storage</label>
+                                <input
+                                    type="text"
+                                    name="storage_category"
+                                    value={formData.storage_category}
+                                    onChange={handleChange}
+                                    className="mt-2 block w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm focus:border-blue-500 focus:bg-white focus:outline-none"
+                                />
                             </div>
-                        </form>
-                    </div>
+                        </div>
+
+                        <div className="flex items-center gap-3">
+                            <input
+                                id="is_active"
+                                name="is_active"
+                                type="checkbox"
+                                checked={formData.is_active}
+                                onChange={handleChange}
+                                className="h-5 w-5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                            />
+                            <label htmlFor="is_active" className="text-sm text-slate-700">
+                                Active server
+                            </label>
+                        </div>
+
+                        <div className="flex flex-col gap-3 sm:flex-row">
+                            <button
+                                type="submit"
+                                disabled={submitting}
+                                className="inline-flex items-center justify-center rounded-2xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {submitting ? 'Saving...' : 'Save Server'}
+                            </button>
+                            <Link
+                                href={route('servers.index')}
+                                className="inline-flex items-center justify-center rounded-2xl border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                            >
+                                Cancel
+                            </Link>
+                        </div>
+
+                        {Object.keys(errors).length > 0 && (
+                            <div className="rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+                                Please fix the fields highlighted above.
+                            </div>
+                        )}
+                    </form>
                 </div>
             </div>
         </AuthenticatedLayout>

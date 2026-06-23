@@ -57,6 +57,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/servers/{id}', function ($id) { return Inertia::render('Servers/Show', ['id' => $id]); })->name('servers.show');
     Route::get('/servers/{id}/edit', function ($id) { return Inertia::render('Servers/Edit', ['id' => $id]); })->name('servers.edit');
 
+    // Uptime and Backup logs views
+    Route::get('/uptime-logs', function () { return Inertia::render('Monitoring/UptimeLogs'); })->name('uptime.logs');
+    Route::get('/backup-logs', function () { return Inertia::render('Monitoring/BackupLogs'); })->name('backup.logs');
+
     // Dynamic Server Management API Routes
     Route::prefix('api')->group(function () {
         Route::get('/servers', [ServerController::class, 'index'])->name('api.servers.index');
