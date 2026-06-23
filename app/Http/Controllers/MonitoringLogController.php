@@ -277,105 +277,39 @@ class MonitoringLogController extends Controller
 
     public function dashboard()
     {
-        $today = now()->startOfDay();
-        
-        // Safely check if table exists before querying
         $stats = [
-            'today_bmdh' => 0,
-            'today_sbah' => 0,
-            'current_status' => [
-                'bmdh_fbu' => 'unknown',
-                'sbah_surgical' => 'unknown',
-            ],
-            'uptime_percentage' => [
-                'bmdh' => 0,
-                'sbah' => 0,
-            ],
-            'total_backups' => 0,
-            'total_backup_size' => 0,
-            'backup_count' => [
-                'today' => 0,
-                'this_week' => 0,
-                'this_month' => 0,
-            ],
-            'backup_types' => [
-                'zip' => 0,
-                'sql' => 0,
-                'backup' => 0,
-                'bak' => 0,
-                'gz' => 0,
-                'tar' => 0,
-                'sqlite' => 0,
-            ]
+            'total_servers' => \App\Models\Server::count(),
+            'active_servers' => \App\Models\Server::where('is_active', true)->count(),
+            'total_backups' => \App\Models\BackupLog::count(),
+            'failed_backups' => \App\Models\BackupLog::where('status', 'failure')->count(),
+            'uptime_rate' => 0,
+            'backup_success_rate' => 0,
         ];
 
-        // Only query if table exists
-        if (Schema::hasTable('monitoring_logs')) {
-            $stats['today_bmdh'] = MonitoringLog::where('location', 'BMDH')
-                ->whereDate('monitoring_date', $today)
-                ->count();
-                
-            $stats['today_sbah'] = MonitoringLog::where('location', 'SBAH')
-                ->whereDate('monitoring_date', $today)
-                ->count();
-                
-            $stats['current_status'] = [
-                'bmdh_fbu' => MonitoringLog::where('location', 'BMDH')
-                    ->where('system_type', 'FBU')
-                    ->latest('monitoring_date')
-                    ->first()?->status ?? 'unknown',
-                'sbah_surgical' => MonitoringLog::where('location', 'SBAH')
-                    ->where('system_type', 'Surgical Case')
-                    ->latest('monitoring_date')
-                    ->first()?->status ?? 'unknown',
-            ];
-            
-            $stats['uptime_percentage'] = [
-                'bmdh' => $this->calculateUptime('BMDH'),
-                'sbah' => $this->calculateUptime('SBAH'),
-            ];
-            
-            $stats['total_backups'] = MonitoringLog::whereNotNull('backup_file')->count();
-            $stats['total_backup_size'] = MonitoringLog::whereNotNull('backup_file_size')->sum('backup_file_size');
-            
-            // Backup statistics
-            $stats['backup_count'] = [
-                'today' => MonitoringLog::whereNotNull('backup_file')
-                    ->whereDate('created_at', $today)
-                    ->count(),
-                'this_week' => MonitoringLog::whereNotNull('backup_file')
-                    ->whereBetween('created_at', [now()->startOfWeek(), now()->endOfWeek()])
-                    ->count(),
-                'this_month' => MonitoringLog::whereNotNull('backup_file')
-                    ->whereMonth('created_at', now()->month)
-                    ->count(),
-            ];
-            
-            // Count by file extension
-            $allBackups = MonitoringLog::whereNotNull('backup_file_name')->get();
-            foreach ($allBackups as $backup) {
-                $ext = strtolower(pathinfo($backup->backup_file_name, PATHINFO_EXTENSION));
-                if (isset($stats['backup_types'][$ext])) {
-                    $stats['backup_types'][$ext]++;
-                }
-            }
+        $totalUptimeLogs = \App\Models\UptimeLog::count();
+        if ($totalUptimeLogs > 0) {
+            $upLogs = \App\Models\UptimeLog::where('status', 'up')->count();
+            $stats['uptime_rate'] = round(($upLogs / $totalUptimeLogs) * 100, 2);
         }
 
-        $recentLogs = MonitoringLog::with('user')
-            ->latest('monitoring_date')
-            ->limit(10)
-            ->get();
+        $totalBackups = $stats['total_backups'];
+        if ($totalBackups > 0) {
+            $successfulBackups = \App\Models\BackupLog::where('status', 'success')->count();
+            $stats['backup_success_rate'] = round(($successfulBackups / $totalBackups) * 100, 2);
+        }
 
-        $recentBackups = MonitoringLog::whereNotNull('backup_file')
-            ->with('user')
-            ->latest('monitoring_date')
-            ->limit(5)
-            ->get();
+        $topServers = \App\Models\Server::withCount(['uptimeLogs as up_logs' => function($q) {
+            $q->where('status', 'up');
+        }, 'uptimeLogs as total_logs'])->withCount(['backupLogs as failed_backups' => function($q) {
+            $q->where('status', 'failure');
+        }])->get()->map(function($server) {
+            $server->uptime_rate = $server->total_logs > 0 ? round(($server->up_logs / $server->total_logs) * 100, 2) : 0;
+            return $server;
+        });
 
         return Inertia::render('Monitoring/Dashboard', [
             'stats' => $stats,
-            'recentLogs' => $recentLogs,
-            'recentBackups' => $recentBackups
+            'topServers' => $topServers,
         ]);
     }
 

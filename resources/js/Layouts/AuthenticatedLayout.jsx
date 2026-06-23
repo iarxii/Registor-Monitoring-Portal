@@ -48,87 +48,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                     </span>
                                 </NavLink>
 
-                                {/* BMDH Dropdown */}
-                                <Dropdown>
-                                    <Dropdown.Trigger>
-                                        <button className="inline-flex items-center px-3 py-2 text-sm font-medium leading-4 text-gray-500 hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                                            <span className="flex items-center space-x-1">
-                                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                                                </svg>
-                                                <span>BMDH</span>
-                                            </span>
-                                            <svg
-                                                className="ml-2 -mr-0.5 h-4 w-4"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 20 20"
-                                                fill="currentColor"
-                                            >
-                                                <path
-                                                    fillRule="evenodd"
-                                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                                    clipRule="evenodd"
-                                                />
-                                            </svg>
-                                        </button>
-                                    </Dropdown.Trigger>
-
-                                    <Dropdown.Content>
-                                        <Dropdown.Link href={route('monitoring.create', { location: 'BMDH' })}>
-                                            <span className="flex items-center space-x-2">
-                                                <span>➕</span>
-                                                <span>New FBU Check</span>
-                                            </span>
-                                        </Dropdown.Link>
-                                        <Dropdown.Link href={route('monitoring.index', { location: 'BMDH' })}>
-                                            <span className="flex items-center space-x-2">
-                                                <span>📋</span>
-                                                <span>View BMDH Logs</span>
-                                            </span>
-                                        </Dropdown.Link>
-                                    </Dropdown.Content>
-                                </Dropdown>
-
-                                {/* SBAH Dropdown */}
-                                <Dropdown>
-                                    <Dropdown.Trigger>
-                                        <button className="inline-flex items-center px-3 py-2 text-sm font-medium leading-4 text-gray-500 hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                                            <span className="flex items-center space-x-1">
-                                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                                </svg>
-                                                <span>SBAH</span>
-                                            </span>
-                                            <svg
-                                                className="ml-2 -mr-0.5 h-4 w-4"
-                                                xmlns="http://www.w3.org/2000/svg"
-                                                viewBox="0 0 20 20"
-                                                fill="currentColor"
-                                            >
-                                                <path
-                                                    fillRule="evenodd"
-                                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                                    clipRule="evenodd"
-                                                />
-                                            </svg>
-                                        </button>
-                                    </Dropdown.Trigger>
-
-                                    <Dropdown.Content>
-                                        <Dropdown.Link href={route('monitoring.create', { location: 'SBAH' })}>
-                                            <span className="flex items-center space-x-2">
-                                                <span>➕</span>
-                                                <span>New Surgical Check</span>
-                                            </span>
-                                        </Dropdown.Link>
-                                        <Dropdown.Link href={route('monitoring.index', { location: 'SBAH' })}>
-                                            <span className="flex items-center space-x-2">
-                                                <span>📋</span>
-                                                <span>View SBAH Logs</span>
-                                            </span>
-                                        </Dropdown.Link>
-                                    </Dropdown.Content>
-                                </Dropdown>
+                                {/* BMDH and SBAH Dropdowns removed for refactoring to Servers */}
                             </div>
                         </div>
 
@@ -214,12 +134,7 @@ export default function AuthenticatedLayout({ header, children }) {
                         <ResponsiveNavLink href={route('monitoring.dashboard')} active={route().current('monitoring.dashboard')}>
                             Dashboard
                         </ResponsiveNavLink>
-                        <ResponsiveNavLink href={route('monitoring.create', { location: 'BMDH' })}>
-                            + New BMDH Check
-                        </ResponsiveNavLink>
-                        <ResponsiveNavLink href={route('monitoring.create', { location: 'SBAH' })}>
-                            + New SBAH Check
-                        </ResponsiveNavLink>
+                        {/* Removed BMDH/SBAH checks */}
                         <ResponsiveNavLink href={route('monitoring.index')} active={route().current('monitoring.index')}>
                             All Logs
                         </ResponsiveNavLink>

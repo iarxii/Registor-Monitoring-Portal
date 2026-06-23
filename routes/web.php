@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MonitoringLogController;
+use App\Http\Controllers\ServerController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -49,6 +50,21 @@ Route::middleware('auth')->group(function () {
     // Monitoring Routes
     Route::get('/monitoring/dashboard', [MonitoringLogController::class, 'dashboard'])->name('monitoring.dashboard');
     Route::resource('monitoring', MonitoringLogController::class);
+
+    // Frontend React Views via Inertia
+    Route::get('/servers', function () { return Inertia::render('Servers/Index'); })->name('servers.index');
+    Route::get('/servers/create', function () { return Inertia::render('Servers/Create'); })->name('servers.create');
+    Route::get('/servers/{id}', function ($id) { return Inertia::render('Servers/Show', ['id' => $id]); })->name('servers.show');
+    Route::get('/servers/{id}/edit', function ($id) { return Inertia::render('Servers/Edit', ['id' => $id]); })->name('servers.edit');
+
+    // Dynamic Server Management API Routes
+    Route::prefix('api')->group(function () {
+        Route::get('/servers', [ServerController::class, 'index'])->name('api.servers.index');
+        Route::post('/servers', [ServerController::class, 'store'])->name('api.servers.store');
+        Route::get('/servers/{server}', [ServerController::class, 'show'])->name('api.servers.show');
+        Route::put('/servers/{server}', [ServerController::class, 'update'])->name('api.servers.update');
+        Route::delete('/servers/{server}', [ServerController::class, 'destroy'])->name('api.servers.destroy');
+    });
 });
 
 require __DIR__.'/auth.php';
