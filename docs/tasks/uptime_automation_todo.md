@@ -27,3 +27,7 @@
 - [x] Create an incident when a probe fails
 - [x] Emit a monitoring notification for downtime events
 - [x] Add a regression test for the alerting workflow
+
+## Phase 7 - Rollout readiness
+- [x] Add scheduler validation coverage
+- [x] Verify the monitoring flow end to end with automated tests
