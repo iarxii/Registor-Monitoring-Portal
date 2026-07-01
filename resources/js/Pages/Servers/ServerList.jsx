@@ -1,6 +1,6 @@
 import React from 'react';
 import MainLayout from '../../Layouts/MainLayout';
-import { usePage, Inertia } from '@inertiajs/react';
+import { usePage } from '@inertiajs/react';
 
 export default function ServerList() {
   const { props } = usePage();

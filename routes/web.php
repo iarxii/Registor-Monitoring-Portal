@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\MonitoringApiController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MonitoringLogController;
 use App\Http\Controllers\ServerController;
