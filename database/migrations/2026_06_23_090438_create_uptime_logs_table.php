@@ -17,6 +17,11 @@ return new class extends Migration
             $table->enum('status', ['up', 'down']);
             $table->timestamp('checked_at');
             $table->string('captured_by')->nullable();
+            $table->integer('response_time_ms')->nullable();
+            $table->text('notes')->nullable();
+            $table->text('error_message')->nullable();
+            $table->string('status_code')->nullable();
+            $table->string('probe_type')->nullable();
             $table->timestamps();
         });
     }

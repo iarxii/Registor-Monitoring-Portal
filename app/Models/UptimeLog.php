@@ -15,6 +15,11 @@ class UptimeLog extends Model
         'status',
         'checked_at',
         'captured_by',
+        'response_time_ms',
+        'notes',
+        'error_message',
+        'status_code',
+        'probe_type',
     ];
 
     protected $casts = [

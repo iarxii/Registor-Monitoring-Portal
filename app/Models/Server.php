@@ -18,6 +18,11 @@ class Server extends Model
         'memory_category',
         'storage_category',
         'is_active',
+        'check_type',
+        'check_url',
+        'port',
+        'timeout_seconds',
+        'expected_status_code',
     ];
 
     protected $casts = [
