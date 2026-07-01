@@ -11,20 +11,29 @@ class ServerMonitoringService
     {
         $startedAt = microtime(true);
         $probeType = $server->check_type ?? 'tcp';
+        $result = null;
 
-        try {
-            $result = match ($probeType) {
-                'http' => $this->checkHttp($server),
-                'ping' => $this->checkPing($server),
-                default => $this->checkTcp($server),
-            };
-        } catch (\Throwable $e) {
-            $result = [
-                'ok' => false,
-                'message' => 'Probe failed unexpectedly.',
-                'error_message' => $e->getMessage(),
-                'status_code' => null,
-            ];
+        for ($attempt = 1; $attempt <= 2; $attempt++) {
+            try {
+                $result = match ($probeType) {
+                    'http' => $this->checkHttp($server),
+                    'ping' => $this->checkPing($server),
+                    default => $this->checkTcp($server),
+                };
+            } catch (\Throwable $e) {
+                $result = [
+                    'ok' => false,
+                    'message' => 'Probe failed unexpectedly.',
+                    'error_message' => $e->getMessage(),
+                    'status_code' => null,
+                ];
+            }
+
+            if ($result['ok'] || $attempt === 2) {
+                break;
+            }
+
+            usleep(250000);
         }
 
         $elapsedMs = (int) round((microtime(true) - $startedAt) * 1000);

@@ -18,3 +18,12 @@
 ## Phase 4 - Scheduling and automation
 - [x] Register the monitoring command in the Laravel scheduler
 - [x] Configure the check to run automatically on a recurring interval
+
+## Phase 5 - Reliability and observability
+- [x] Add retry handling for transient probe failures
+- [x] Capture detailed error information for failed checks
+
+## Phase 6 - Alerting and incidents
+- [x] Create an incident when a probe fails
+- [x] Emit a monitoring notification for downtime events
+- [x] Add a regression test for the alerting workflow
