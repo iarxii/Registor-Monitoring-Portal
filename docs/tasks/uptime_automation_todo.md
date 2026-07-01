@@ -10,3 +10,11 @@
 - [x] Replace the simulation command with a real monitoring command
 - [x] Ensure uptime logs capture real probe results
 - [x] Verify the new command runs successfully
+
+## Phase 3 - Data model alignment
+- [x] Extend the uptime log table to store probe metadata
+- [x] Allow the model to persist probe results and errors
+
+## Phase 4 - Scheduling and automation
+- [x] Register the monitoring command in the Laravel scheduler
+- [x] Configure the check to run automatically on a recurring interval
