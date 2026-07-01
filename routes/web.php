@@ -62,6 +62,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/uptime-logs', function () { return Inertia::render('Monitoring/UptimeLogs'); })->name('uptime.logs');
     Route::get('/backup-logs', function () { return Inertia::render('Monitoring/BackupLogs'); })->name('backup.logs');
 
+    // Monitoring API Routes
+    Route::get('/api/monitoring/status', [MonitoringApiController::class, 'index'])->name('api.monitoring.status');
+    Route::get('/api/monitoring/logs', [MonitoringApiController::class, 'logs'])->name('api.monitoring.logs');
+
     // Dynamic Server Management API Routes
     Route::prefix('api')->group(function () {
         Route::get('/servers', [ServerController::class, 'index'])->name('api.servers.index');
