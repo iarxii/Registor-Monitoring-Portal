@@ -14,6 +14,7 @@ function Item({ to, label, icon, active }) {
 
 export default function Sidebar({ user, collapsed, setCollapsed, mobileOpen, setMobileOpen }) {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
+  const isAdmin = user?.role === 'admin' || user?.permissions?.includes('admin');
   const isActive = (path) => pathname === path || pathname.startsWith(path + '/') || pathname.startsWith(path + '?');
 
   return (
@@ -42,11 +43,11 @@ export default function Sidebar({ user, collapsed, setCollapsed, mobileOpen, set
           <Item to="/uptime-logs" label="Uptime Logs" icon={<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12h18" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>} active={isActive('/uptime-logs')} />
           <Item to="/backup-logs" label="Backup Logs" icon={<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M19 12H5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>} active={isActive('/backup-logs')} />
 
-          {user?.role === 'admin' && (
+          {isAdmin && (
             <>
               <div className="px-2 pt-4 text-xs text-gray-500 uppercase tracking-wide">Admin</div>
               <Item to="/servers/create" label="Add Server" icon={<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>} active={isActive('/servers/create')} />
-              <Item to="/servers/manage" label="Manage Servers" icon={<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h8m-8 6h16" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>} active={isActive('/servers/manage')} />
+              <Item to="/servers" label="Manage Servers" icon={<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h8m-8 6h16" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>} active={isActive('/servers')} />
             </>
           )}
         </nav>

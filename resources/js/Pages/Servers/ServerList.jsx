@@ -6,9 +6,10 @@ export default function ServerList() {
   const { props } = usePage();
   const servers = props.servers || [];
   const user = props.auth?.user || null;
+  const isAdmin = user?.role === 'admin' || user?.permissions?.includes('admin');
 
   function handleDelete(id) {
-    if (!user || user.role !== 'admin') return;
+    if (!user || !isAdmin) return;
     if (!confirm('Are you sure you want to delete this server?')) return;
     Inertia.delete(`/servers/${id}`);
   }
@@ -46,7 +47,7 @@ export default function ServerList() {
                   <td className="px-4 py-3">{s.active ? <span className="text-green-600">Active</span> : <span className="text-red-600">Inactive</span>}</td>
                   <td className="px-4 py-3">
                     <a href={`/servers/${s.id}`} className="text-indigo-600 hover:underline mr-3">View</a>
-                    {user?.role === 'admin' && (
+                    {isAdmin && (
                       <>
                         <a href={`/servers/${s.id}/edit`} className="text-yellow-600 hover:underline mr-3">Edit</a>
                         <button onClick={() => handleDelete(s.id)} className="text-red-600">Delete</button>

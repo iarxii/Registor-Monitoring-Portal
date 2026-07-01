@@ -56,6 +56,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/servers/create', function () { return Inertia::render('Servers/Create'); })->name('servers.create');
     Route::get('/servers/{id}', function ($id) { return Inertia::render('Servers/Show', ['id' => $id]); })->name('servers.show');
     Route::get('/servers/{id}/edit', function ($id) { return Inertia::render('Servers/Edit', ['id' => $id]); })->name('servers.edit');
+    Route::get('/servers/manage', function () { return Inertia::render('Servers/Index'); })->name('servers.manage');
 
     // Uptime and Backup logs views
     Route::get('/uptime-logs', function () { return Inertia::render('Monitoring/UptimeLogs'); })->name('uptime.logs');

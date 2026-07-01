@@ -5,6 +5,7 @@ import { useForm, usePage } from '@inertiajs/react';
 export default function CreateServer() {
   const { props } = usePage();
   const user = props.auth?.user || null;
+  const isAdmin = user?.role === 'admin' || user?.permissions?.includes('admin');
 
   const form = useForm({
     name: '',
@@ -19,7 +20,7 @@ export default function CreateServer() {
 
   function submit(e) {
     e.preventDefault();
-    if (!user || user.role !== 'admin') return alert('Unauthorized');
+    if (!user || !isAdmin) return alert('Unauthorized');
     form.post('/servers');
   }
 

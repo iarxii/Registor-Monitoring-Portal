@@ -1,5 +1,7 @@
 import React from 'react';
 import { Link, Head } from '@inertiajs/react';
+import TopStrip from '@/Components/TopStrip';
+import Footer from '@/Components/Footer';
 
 // SVG Icon Components for a professional look
 const MonitorIcon = ({ className = "w-6 h-6" }) => (
@@ -43,7 +45,30 @@ export default function Welcome({ auth, laravelVersion, phpVersion }) {
     return (
         <>
             <Head title="Register Monitoring Portal" />
-            <div className="relative min-h-screen bg-gradient-to-b from-slate-50 to-white">
+            <div className="relative min-h-screen bg-gradient-to-br from-slate-50 via-slate-100 to-indigo-50 overflow-hidden flex flex-col">
+                <TopStrip />
+
+                {/* Decorative subtle SVG backgrounds */}
+                <svg className="pointer-events-none absolute left-0 top-0 mt-16 ml-[-80px] opacity-20" width="480" height="480" viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                    <circle cx="240" cy="240" r="220" fill="url(#a)" />
+                    <defs>
+                        <radialGradient id="a" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 240) scale(1)">
+                            <stop stopColor="#7C3AED" stopOpacity="0.18" />
+                            <stop offset="1" stopColor="#6366F1" stopOpacity="0" />
+                        </radialGradient>
+                    </defs>
+                </svg>
+                <svg className="pointer-events-none absolute right-0 bottom-0 mb-[-120px] mr-[-120px] opacity-15" width="560" height="560" viewBox="0 0 560 560" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                    <circle cx="280" cy="280" r="200" fill="url(#b)" />
+                    <defs>
+                        <radialGradient id="b" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(280 280) scale(1)">
+                            <stop stopColor="#2563EB" stopOpacity="0.14" />
+                            <stop offset="1" stopColor="#FFFFFF" stopOpacity="0" />
+                        </radialGradient>
+                    </defs>
+                </svg>
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_rgba(59,130,246,0.08),_transparent_30%),radial-gradient(circle_at_top_right,_rgba(124,58,237,0.06),_transparent_25%)]" aria-hidden="true" />
+                <div className="absolute inset-0 bg-[url('/images/logo.png')] bg-no-repeat bg-right-top bg-cover opacity-10 pointer-events-none" aria-hidden="true" />
                 {/* Navigation */}
                 <nav className="absolute top-0 right-0 p-6 z-10">
                     {auth.user ? (
@@ -75,7 +100,7 @@ export default function Welcome({ auth, laravelVersion, phpVersion }) {
                 </nav>
 
                 {/* Hero Section */}
-                <div className="pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+                <div className="flex-1 pt-28 pb-16 px-4 sm:px-6 lg:px-8">
                     <div className="max-w-5xl mx-auto text-center">
                         <div className="mb-6 flex justify-center">
                             {/* Custom logo from public/images/logo.png */}
@@ -97,14 +122,14 @@ export default function Welcome({ auth, laravelVersion, phpVersion }) {
                         <div className="flex flex-col sm:flex-row justify-center gap-4">
                             <Link
                                 href={route('register')}
-                                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-all duration-200 shadow-md hover:shadow-lg text-base font-medium group"
+                                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-all duration-200 shadow-2xl shadow-blue-200/30 text-base font-semibold group"
                             >
                                 <span>Access Portal</span>
                                 <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                             </Link>
                             <Link
                                 href={route('login')}
-                                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-blue-600 rounded-xl hover:bg-slate-50 transition-all duration-200 border border-slate-200 shadow-sm text-base font-medium"
+                                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-blue-600 rounded-full hover:bg-slate-50 transition-all duration-200 border border-slate-200 shadow-sm text-base font-semibold"
                             >
                                 <LoginIcon className="w-4 h-4" />
                                 <span>Sign In</span>
@@ -113,60 +138,35 @@ export default function Welcome({ auth, laravelVersion, phpVersion }) {
                     </div>
                 </div>
 
-                {/* Systems Overview Section */}
-                <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-                    <div className="text-center mb-12">
-                        <h2 className="text-2xl font-semibold text-slate-800">Monitored Systems</h2>
-                        <div className="mt-2 h-1 w-16 bg-blue-100 rounded-full mx-auto"></div>
-                    </div>
-                    <div className="grid md:grid-cols-2 gap-8">
-                        {/* BMDH Card */}
-                        <div className="group bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition-all duration-300 p-8 hover:-translate-y-1">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="p-2 bg-blue-50 rounded-xl text-blue-600 group-hover:bg-blue-100 transition-colors">
-                                    <MonitorIcon className="w-7 h-7" />
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+                    <div className="rounded-3xl border border-slate-200 bg-white/80 p-8 shadow-2xl shadow-slate-400/10 backdrop-blur-sm">
+                        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                            <div className="rounded-3xl border border-slate-100 bg-slate-50/90 p-5">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm shadow-blue-600/10 mb-4">
+                                    <DashboardIcon className="w-6 h-6" />
                                 </div>
-                                <h3 className="text-xl font-semibold text-slate-800">BMDH - FBU System</h3>
+                                <p className="text-sm font-semibold text-slate-900">Always-on server registry</p>
+                                <p className="mt-2 text-sm text-slate-500">Automatically captures every server in your environment without manual onboarding.</p>
                             </div>
-                            <p className="text-slate-500 leading-relaxed">
-                                Monitor the FBU system at BMDH location. Track system uptime, performance metrics, and record monitoring checks with precision.
-                            </p>
-                            <div className="mt-6 pt-4 border-t border-slate-50">
-                                <span className="inline-flex items-center text-xs font-medium text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">Active Monitoring</span>
-                            </div>
-                        </div>
-
-                        {/* SBAH Card */}
-                        <div className="group bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg transition-all duration-300 p-8 hover:-translate-y-1">
-                            <div className="flex items-center gap-3 mb-4">
-                                <div className="p-2 bg-emerald-50 rounded-xl text-emerald-600 group-hover:bg-emerald-100 transition-colors">
-                                    <SurgicalIcon className="w-7 h-7" />
+                            <div className="rounded-3xl border border-slate-100 bg-slate-50/90 p-5">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-sm shadow-emerald-600/10 mb-4">
+                                    <LoginIcon className="w-6 h-6" />
                                 </div>
-                                <h3 className="text-xl font-semibold text-slate-800">SBAH - Surgical Case System</h3>
+                                <p className="text-sm font-semibold text-slate-900">Secure access control</p>
+                                <p className="mt-2 text-sm text-slate-500">Admin and user access is preserved across the portal so teams get the right level of control.</p>
                             </div>
-                            <p className="text-slate-500 leading-relaxed">
-                                Monitor the Surgical Case system at SBAH location. Track system status, surgical workflow, and backup locations in real-time.
-                            </p>
-                            <div className="mt-6 pt-4 border-t border-slate-50">
-                                <span className="inline-flex items-center text-xs font-medium text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">Real-time Sync</span>
+                            <div className="rounded-3xl border border-slate-100 bg-slate-50/90 p-5">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-600 text-white shadow-sm shadow-indigo-600/10 mb-4">
+                                    <ArrowRightIcon className="w-6 h-6" />
+                                </div>
+                                <p className="text-sm font-semibold text-slate-900">Fast response</p>
+                                <p className="mt-2 text-sm text-slate-500">Navigate quickly to dashboards, logs, and server management with clean UI and intuitive controls.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                {/* Footer */}
-                <footer className="bg-white border-t border-slate-100 py-8 mt-auto">
-                    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex flex-col sm:flex-row justify-between items-center text-sm text-slate-400">
-                            <p>© {new Date().getFullYear()} Register Monitoring Portal. All rights reserved.</p>
-                            <div className="flex gap-6 mt-3 sm:mt-0">
-                                <span className="hover:text-slate-600 transition">Privacy</span>
-                                <span className="hover:text-slate-600 transition">Terms</span>
-                                <span className="hover:text-slate-600 transition">Support</span>
-                            </div>
-                        </div>
-                    </div>
-                </footer>
+                <Footer />
             </div>
         </>
     );

@@ -6,6 +6,7 @@ export default function EditServer() {
   const { props } = usePage();
   const server = props.server || {};
   const user = props.auth?.user || null;
+  const isAdmin = user?.role === 'admin' || user?.permissions?.includes('admin');
 
   const form = useForm({
     name: server.name || '',
@@ -19,7 +20,7 @@ export default function EditServer() {
   });
 
   useEffect(() => {
-    if (!user || user.role !== 'admin') {
+    if (!user || !isAdmin) {
       // basic protection: in a real app redirect server-side or with router
       alert('Unauthorized');
     }

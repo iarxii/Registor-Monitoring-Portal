@@ -21,6 +21,7 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('password'),
                 'employee_id' => 'ADMIN001',
                 'department' => 'IT',
+                'permissions' => ['admin'],
                 'is_active' => true,
             ]
         );

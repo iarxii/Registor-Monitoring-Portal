@@ -8,7 +8,7 @@ export default function Index() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const user = usePage().props.auth?.user || {};
-    const isAdmin = user.role === 'admin';
+    const isAdmin = user.role === 'admin' || user.permissions?.includes('admin');
 
     useEffect(() => {
         fetchServers();

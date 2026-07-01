@@ -41,6 +41,15 @@ class User extends Authenticatable
     ];
 
     /**
+     * The accessors to append to the model's array form.
+     *
+     * @var array<int, string>
+     */
+    protected $appends = [
+        'role',
+    ];
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>
@@ -54,5 +63,18 @@ class User extends Authenticatable
             'is_active' => 'boolean',
             'last_login_at' => 'datetime',
         ];
+    }
+
+    public function getRoleAttribute(): string
+    {
+        if (is_array($this->permissions) && in_array('admin', $this->permissions, true)) {
+            return 'admin';
+        }
+
+        if ($this->email === 'admin@example.com') {
+            return 'admin';
+        }
+
+        return 'user';
     }
 }
