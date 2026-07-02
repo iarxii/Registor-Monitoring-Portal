@@ -44,9 +44,9 @@ export default function Create() {
             <Head title="Create Server" />
 
             <div className="space-y-6">
-                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
                     <div className="mb-6">
-                        <p className="text-sm font-semibold text-slate-500">New server details</p>
+                        <p className="text-sm font-semibold text-slate-500">New server instance</p>
                         <p className="mt-1 text-sm text-slate-400">Add a server to your monitoring fleet with environment, location and capacity metadata.</p>
                     </div>
 

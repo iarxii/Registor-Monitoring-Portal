@@ -7,6 +7,11 @@ import PrimaryButton from '@/Components/PrimaryButton';
 import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 
+import Footer from '../../Components/Footer';
+
+const logoUrl = '/images/gdoh_coa_3d.png';
+const gdohLogo = '/images/gauteng-health_12_orig.jpg';
+
 export default function Register() {
     const { data, setData, post, processing, errors, reset } = useForm({
         name: '',
@@ -28,14 +33,14 @@ export default function Register() {
 
     return (
         <GuestLayout>
-            <Head title="Register - Monitoring Portal" />
+            <Head title="Register An Account" />
 
             <div className="text-center mb-8">
                 {/* Logo as link to home */}
                 <Link href="/" className="inline-block mb-4">
                     <ApplicationLogo className="h-20 w-auto mx-auto hover:opacity-80 transition-opacity" />
                 </Link>
-                <h2 className="text-2xl font-bold text-gray-900">Monitoring Portal</h2>
+                <h2 className="text-2xl font-bold text-gray-900">GDoH ICT Server Management Tracking Portal</h2>
                 <p className="text-sm text-gray-600 mt-1">Create your account to start monitoring</p>
             </div>
 
@@ -140,8 +145,8 @@ export default function Register() {
             </form>
 
             {/* Footer */}
-            <div className="mt-8 text-center text-xs text-gray-500">
-                <p>© {new Date().getFullYear()} MediMonitor. All rights reserved.</p>
+            <div  style={{ marginTop: 50 }}>
+                <Footer />
             </div>
         </GuestLayout>
     );

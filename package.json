@@ -4,7 +4,9 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "dev:front": "vite",
+        "dev:full": "concurrently \"npm run dev:front\" \"php artisan serve --host=127.0.0.1 --port=8000\""
     },
     "dependencies": {
         "@headlessui/react": "^2.2.9",

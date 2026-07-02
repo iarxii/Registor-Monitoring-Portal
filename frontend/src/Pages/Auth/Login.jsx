@@ -8,6 +8,8 @@ import TextInput from '@/Components/TextInput';
 import GuestLayout from '@/Layouts/GuestLayout';
 import Checkbox from '@/Components/Checkbox';
 
+import Footer from '../../Components/Footer';
+
 export default function Login({ status, canResetPassword }) {
     const { data, setData, post, processing, errors, reset } = useForm({
         email: '',
@@ -35,7 +37,7 @@ export default function Login({ status, canResetPassword }) {
                 <Link href="/" className="inline-block mb-4">
                     <ApplicationLogo className="h-20 w-auto mx-auto hover:opacity-80 transition-opacity" />
                 </Link>
-                <h2 className="text-2xl font-bold text-gray-900">Monitoring Portal</h2>
+                <h2 className="text-2xl font-bold text-gray-900">Welcome back - GDoH-SMT.Portal</h2>
                 <p className="text-sm text-gray-600 mt-1">Sign in to access the monitoring dashboard</p>
             </div>
 
@@ -116,8 +118,8 @@ export default function Login({ status, canResetPassword }) {
             </form>
 
             {/* Footer */}
-            <div className="mt-8 text-center text-xs text-gray-500">
-                <p>© {new Date().getFullYear()} Registor Monitoring Portal. All rights reserved.</p>
+            <div style={{ marginTop: 50 }}>
+                <Footer />
             </div>
         </GuestLayout>
     );

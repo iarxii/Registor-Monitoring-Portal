@@ -55,7 +55,7 @@ export default function Index() {
                     )}
                 </div>
 
-                <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
                     <div className="px-4 py-5 sm:px-6">
                         <div className="flex flex-wrap items-center justify-between gap-4">
                             <div>

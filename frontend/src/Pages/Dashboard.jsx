@@ -1,56 +1,139 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
+import KpiCard from '@/Components/KpiCard';
+import LineChart from '@/Components/Charts/LineChart';
+import BarChart from '@/Components/Charts/BarChart';
+import PieChart from '@/Components/Charts/PieChart';
 
 export default function Dashboard({ stats }) {
+    const [activeChart, setActiveChart] = useState('uptime');
+
+    const uptimeChartData = {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [
+            {
+                label: 'BMDH Uptime %',
+                data: [98, 99, 97, 99, 98, 100, 99],
+                borderColor: 'rgb(59, 130, 246)',
+                backgroundColor: 'rgba(59, 130, 246, 0.14)',
+                fill: true,
+                tension: 0.35,
+            },
+            {
+                label: 'SBAH Uptime %',
+                data: [96, 97, 96, 98, 97, 99, 98],
+                borderColor: 'rgb(139, 92, 246)',
+                backgroundColor: 'rgba(139, 92, 246, 0.14)',
+                fill: true,
+                tension: 0.35,
+            },
+        ],
+    };
+
+    const backupChartData = {
+        labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        datasets: [
+            {
+                label: 'Backups Completed',
+                data: [12, 16, 15, 18, 14, 17, 20],
+                backgroundColor: 'rgba(16, 185, 129, 0.85)',
+                borderColor: 'rgb(16, 185, 129)',
+                borderWidth: 1,
+            },
+        ],
+    };
+
+    const incidentPieData = {
+        labels: ['Resolved', 'In Progress', 'Open'],
+        datasets: [
+            {
+                data: [65, 20, 15],
+                backgroundColor: ['rgba(59, 130, 246, 0.85)', 'rgba(249, 115, 22, 0.85)', 'rgba(239, 68, 68, 0.85)'],
+                hoverOffset: 8,
+            },
+        ],
+    };
+
+    const chartMap = {
+        uptime: {
+            title: 'Weekly Uptime Trend',
+            chart: <LineChart data={uptimeChartData} title="Server uptime by day" height={350} />,
+        },
+        backups: {
+            title: 'Backup Activity',
+            chart: <BarChart data={backupChartData} title="Backups completed this week" height={350} />,
+        },
+        incidents: {
+            title: 'Incident Breakdown',
+            chart: <PieChart data={incidentPieData} title="Incident status share" height={350} />,
+        },
+    };
+
     const statistics = [
         {
             name: 'Total FBUs',
-            value: stats?.totalFBUs || 24,
+            value: stats?.totalFBUs ?? 24,
+            subtitle: 'Current FBUs',
             icon: (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                 </svg>
             ),
-            bgColor: 'bg-blue-500',
-            bgLight: 'bg-blue-50',
-            textColor: 'text-blue-600'
+            borderClass: 'border-blue-500',
+            iconBg: 'bg-blue-50',
+            iconColor: 'text-blue-600',
+            indicatorDir: 'up',
+            indicatorValue: '+12%',
+            indicatorLabel: 'vs last month',
         },
         {
             name: 'Active FBUs',
-            value: stats?.activeFBUs || 18,
+            value: stats?.activeFBUs ?? 18,
+            subtitle: 'Currently active',
             icon: (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
             ),
-            bgColor: 'bg-green-500',
-            bgLight: 'bg-green-50',
-            textColor: 'text-green-600'
+            borderClass: 'border-emerald-500',
+            iconBg: 'bg-emerald-50',
+            iconColor: 'text-emerald-600',
+            indicatorDir: 'up',
+            indicatorValue: '+15%',
+            indicatorLabel: 'from last week',
         },
         {
             name: 'Surgical Cases',
-            value: stats?.totalCases || 156,
+            value: stats?.totalCases ?? 156,
+            subtitle: 'Scheduled cases',
             icon: (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
             ),
-            bgColor: 'bg-purple-500',
-            bgLight: 'bg-purple-50',
-            textColor: 'text-purple-600'
+            borderClass: 'border-purple-500',
+            iconBg: 'bg-purple-50',
+            iconColor: 'text-purple-600',
+            indicatorDir: 'up',
+            indicatorValue: '+9%',
+            indicatorLabel: 'weekly trend',
         },
         {
             name: 'In Progress',
-            value: stats?.inProgress || 8,
+            value: stats?.inProgress ?? 8,
+            subtitle: 'Active workflows',
             icon: (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
             ),
-            bgColor: 'bg-yellow-500',
-            bgLight: 'bg-yellow-50',
-            textColor: 'text-yellow-600'
+            borderClass: 'border-yellow-500',
+            iconBg: 'bg-yellow-50',
+            iconColor: 'text-yellow-600',
+            indicatorDir: 'up',
+            indicatorValue: '+8%',
+            indicatorLabel: 'month over month',
         },
     ];
 
@@ -105,26 +188,65 @@ export default function Dashboard({ stats }) {
                     {/* Stats Grid */}
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
                         {statistics.map((stat, index) => (
-                            <div key={index} className="stat-card animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                                <div className="flex items-center justify-between">
-                                    <div>
-                                        <p className="stat-label">{stat.name}</p>
-                                        <p className="stat-value">{stat.value}</p>
-                                    </div>
-                                    <div className={`${stat.bgLight} p-3 rounded-lg`}>
-                                        <div className={`${stat.textColor}`}>
-                                            {stat.icon}
-                                        </div>
-                                    </div>
+                            <KpiCard
+                                key={index}
+                                title={stat.name}
+                                value={stat.value}
+                                subtitle={stat.subtitle}
+                                icon={stat.icon}
+                                iconBg={stat.iconBg}
+                                iconColor={stat.iconColor}
+                                accentClass={stat.borderClass}
+                                indicatorDir={stat.indicatorDir}
+                                indicatorValue={stat.indicatorValue}
+                                indicatorLabel={stat.indicatorLabel}
+                            />
+                        ))}
+                    </div>
+
+                    <div className="space-y-6 mb-8">
+                        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
+                            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                                <div>
+                                    <h2 className="text-lg font-semibold text-slate-900">Insights</h2>
+                                    <p className="mt-1 text-sm text-slate-500">Toggle between sample charts to preview detailed time-series metrics.</p>
                                 </div>
-                                <div className="mt-4">
-                                    <div className="flex items-center text-sm">
-                                        <span className="text-green-600 font-medium">↑ 12%</span>
-                                        <span className="text-gray-500 ml-2">vs last month</span>
-                                    </div>
+                                <div className="inline-flex rounded-full bg-slate-100 p-1">
+                                    {['uptime', 'backups', 'incidents'].map((type) => (
+                                        <button
+                                            key={type}
+                                            type="button"
+                                            onClick={() => setActiveChart(type)}
+                                            className={`px-4 py-2 text-sm font-semibold transition ${activeChart === type ? 'rounded-full bg-indigo-600 text-white shadow' : 'text-slate-600 hover:text-slate-900'}`}
+                                        >
+                                            {type === 'uptime' ? 'Uptime' : type === 'backups' ? 'Backups' : 'Incidents'}
+                                        </button>
+                                    ))}
                                 </div>
                             </div>
-                        ))}
+
+                            <div className="mt-6">
+                                {chartMap[activeChart].chart}
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
+                                <h3 className="text-base font-semibold text-slate-900">Backup completion pace</h3>
+                                <p className="mt-2 text-sm text-slate-500">Mock weekly volumes for completed backup jobs.</p>
+                                <div className="mt-4">
+                                    <BarChart data={backupChartData} title="Weekly backup volume" height={280} />
+                                </div>
+                            </div>
+
+                            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-xl">
+                                <h3 className="text-base font-semibold text-slate-900">Incident distribution</h3>
+                                <p className="mt-2 text-sm text-slate-500">How incidents are trending across resolution states.</p>
+                                <div className="mt-4">
+                                    <PieChart data={incidentPieData} title="Incident status distribution" height={280} />
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
