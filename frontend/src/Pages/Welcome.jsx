@@ -3,6 +3,8 @@ import { Link, Head } from '@inertiajs/react';
 import TopStrip from '@/Components/TopStrip';
 import Footer from '@/Components/Footer';
 
+const logoUrl = '/images/logo.png';
+
 // SVG Icon Components for a professional look
 const MonitorIcon = ({ className = "w-6 h-6" }) => (
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className={className}>
@@ -105,7 +107,7 @@ export default function Welcome({ auth, laravelVersion, phpVersion }) {
                         <div className="mb-6 flex justify-center">
                             {/* Custom logo from public/images/logo.png */}
                             <img
-                                src="/images/logo.png"
+                                src={logoUrl}
                                 alt="Register Monitoring Portal Logo"
                                 className="h-20 w-auto object-contain"
                             />
@@ -113,7 +115,7 @@ export default function Welcome({ auth, laravelVersion, phpVersion }) {
                         <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4">
                             Welcome to{' '}
                             <span className="text-blue-600 bg-blue-50 px-3 py-1 rounded-xl inline-block">
-                                Register Monitoring Portal
+                                GDoH Server Management Tracking Portal
                             </span>
                         </h1>
                         <p className="text-lg sm:text-xl text-slate-500 mb-8 max-w-2xl mx-auto">

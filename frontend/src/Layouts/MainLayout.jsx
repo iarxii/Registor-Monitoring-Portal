@@ -13,7 +13,7 @@ export default function MainLayout({ children, header }) {
 
   return (
     <div className="relative min-h-screen bg-gradient-to-br from-slate-50 via-white to-indigo-50 text-gray-900 overflow-hidden">
-      <div className="absolute inset-0 bg-[url('/images/logo.png')] bg-no-repeat bg-center bg-cover opacity-10 pointer-events-none" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[url('/images/f2393692-e537-433b-98d1-f74303152103.jpg')] bg-no-repeat bg-center bg-cover opacity-20 pointer-events-none" aria-hidden="true" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(99,102,241,0.12),_transparent_20%),radial-gradient(circle_at_bottom_left,_rgba(59,130,246,0.08),_transparent_25%)]" aria-hidden="true" />
       <TopStrip />
 

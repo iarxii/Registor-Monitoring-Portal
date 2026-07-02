@@ -17,7 +17,7 @@
         <!-- Scripts -->
         @routes
         @viteReactRefresh
-        @vite(['resources/js/app.jsx'])
+        @vite(['frontend/src/app.jsx'])
         @inertiaHead
     </head>
     <body class="font-sans antialiased">

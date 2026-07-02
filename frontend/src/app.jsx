@@ -1,4 +1,4 @@
-import '../css/app.css';
+import './app.css';
 import './bootstrap';
 
 import React from 'react';
