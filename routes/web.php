@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\MonitoringApiController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\MonitoringLogController;
 use App\Http\Controllers\ServerController;
 use Illuminate\Foundation\Application;
@@ -66,6 +67,10 @@ Route::middleware('auth')->group(function () {
     // Monitoring API Routes
     Route::get('/api/monitoring/status', [MonitoringApiController::class, 'index'])->name('api.monitoring.status');
     Route::get('/api/monitoring/logs', [MonitoringApiController::class, 'logs'])->name('api.monitoring.logs');
+
+    Route::get('/audit-logs', [AdminController::class, 'auditLogs'])->name('admin.audit-logs');
+    Route::get('/admin/users', [AdminController::class, 'users'])->name('admin.users');
+    Route::post('/admin/users/{user}/role', [AdminController::class, 'updateUserRole'])->name('admin.users.role');
 
     // Dynamic Server Management API Routes
     Route::prefix('api')->group(function () {

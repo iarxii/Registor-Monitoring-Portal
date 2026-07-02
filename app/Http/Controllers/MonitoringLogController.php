@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use App\Models\MonitoringLog;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -157,6 +158,15 @@ class MonitoringLogController extends Controller
         // Create the monitoring log
         $log = MonitoringLog::create($validated);
 
+        AuditLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'created',
+            'model_type' => MonitoringLog::class,
+            'model_id' => $log->id,
+            'description' => 'Created monitoring log for ' . $log->location,
+            'metadata' => ['status' => $log->status],
+        ]);
+
         // If system is down, create incident record
         if ($validated['status'] === 'down') {
             $this->createIncident($log);
@@ -242,6 +252,15 @@ class MonitoringLogController extends Controller
 
         $monitoringLog->update($validated);
 
+        AuditLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'updated',
+            'model_type' => MonitoringLog::class,
+            'model_id' => $monitoringLog->id,
+            'description' => 'Updated monitoring log for ' . $monitoringLog->location,
+            'metadata' => ['status' => $monitoringLog->status],
+        ]);
+
         return redirect()->route('monitoring.index')
             ->with('success', 'Monitoring log updated successfully.');
     }
@@ -254,6 +273,14 @@ class MonitoringLogController extends Controller
         }
 
         $monitoringLog->delete();
+
+        AuditLog::create([
+            'user_id' => auth()->id(),
+            'action' => 'deleted',
+            'model_type' => MonitoringLog::class,
+            'model_id' => $monitoringLog->id,
+            'description' => 'Deleted monitoring log for ' . $monitoringLog->location,
+        ]);
 
         return redirect()->route('monitoring.index')
             ->with('success', 'Monitoring log deleted successfully.');

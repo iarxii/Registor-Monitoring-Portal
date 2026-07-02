@@ -48,6 +48,8 @@ export default function Sidebar({ user, collapsed, setCollapsed, mobileOpen, set
               <div className="px-2 pt-4 text-xs text-gray-500 uppercase tracking-wide">Admin</div>
               <Item to="/servers/create" label="Add Server" icon={<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 5v14M5 12h14" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>} active={isActive('/servers/create')} />
               <Item to="/servers" label="Manage Servers" icon={<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h8m-8 6h16" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>} active={isActive('/servers')} />
+              <Item to="/admin/users" label="User Management" icon={<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm-7 9a7 7 0 0114 0" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>} active={isActive('/admin/users')} />
+              <Item to="/audit-logs" label="Audit Logs" icon={<svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M7 4h10l3 3v13H4V4h3z" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>} active={isActive('/audit-logs')} />
             </>
           )}
         </nav>
